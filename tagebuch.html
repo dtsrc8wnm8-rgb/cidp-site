@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400..700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="einfach.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -64,7 +65,7 @@
           <div>
             <label for="strength">Kraft in Armen und Beinen <span class="hint">(0 = sehr schwach, 10 = normal)</span></label>
             <div class="range">
-              <input type="range" id="strength" name="strength" min="0" max="10" value="5" oninput="this.nextElementSibling.value = this.value">
+              <input type="range" id="strength" name="strength" min="0" max="10" value="5" oninput="this.parentNode.querySelector('output').value = this.value">
               <output for="strength">5</output>
             </div>
           </div>
@@ -72,7 +73,7 @@
           <div>
             <label for="fatigue">Erschöpfung / Fatigue <span class="hint">(0 = keine, 10 = extrem)</span></label>
             <div class="range">
-              <input type="range" id="fatigue" name="fatigue" min="0" max="10" value="5" oninput="this.nextElementSibling.value = this.value">
+              <input type="range" id="fatigue" name="fatigue" min="0" max="10" value="5" oninput="this.parentNode.querySelector('output').value = this.value">
               <output for="fatigue">5</output>
             </div>
           </div>
@@ -80,7 +81,7 @@
           <div>
             <label for="pain">Schmerzen <span class="hint">(0 = keine, 10 = unerträglich)</span></label>
             <div class="range">
-              <input type="range" id="pain" name="pain" min="0" max="10" value="0" oninput="this.nextElementSibling.value = this.value">
+              <input type="range" id="pain" name="pain" min="0" max="10" value="0" oninput="this.parentNode.querySelector('output').value = this.value">
               <output for="pain">0</output>
             </div>
           </div>
@@ -88,7 +89,7 @@
           <div>
             <label for="numbness">Taubheit / Kribbeln <span class="hint">(0 = keine, 10 = sehr stark)</span></label>
             <div class="range">
-              <input type="range" id="numbness" name="numbness" min="0" max="10" value="0" oninput="this.nextElementSibling.value = this.value">
+              <input type="range" id="numbness" name="numbness" min="0" max="10" value="0" oninput="this.parentNode.querySelector('output').value = this.value">
               <output for="numbness">0</output>
             </div>
           </div>

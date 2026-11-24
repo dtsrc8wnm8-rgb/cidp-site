@@ -102,7 +102,7 @@ if (typeof document !== 'undefined') {
     }
     msg.textContent = existed ? 'Eintrag für dieses Datum aktualisiert.' : 'Gespeichert.';
     form.reset();
-    form.querySelectorAll('input[type=range]').forEach((r) => { r.nextElementSibling.value = r.value; });
+    form.querySelectorAll('input[type=range]').forEach((r) => { r.parentNode.querySelector('output').value = r.value; });
     document.getElementById('date').value = new Date().toISOString().slice(0, 10);
     render();
   });
