@@ -577,3 +577,7 @@ html.einfach { font-size: 118.75%; }
 .einfach input[type="range"]::-webkit-slider-thumb { width: 48px; height: 48px; margin-top: -21px; }
 .einfach input[type="range"]::-moz-range-thumb { width: 48px; height: 48px; }
 @media (max-width: 43.98rem) { .einfach .range { grid-template-columns: 56px minmax(0, 1fr) 56px 3.5rem; column-gap: 0.5rem; } .einfach .step-btn { height: 56px; } }
+.tasten-hint { display: none; }
+.einfach .tasten-hint { display: block; padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--paper-white); line-height: 2; }
+kbd { display: inline-block; min-width: 1.6em; padding: 0 0.35em; border: 1px solid var(--ink-2); border-bottom-width: 2px; border-radius: 3px; font: 600 0.9em/1.5 var(--font-body); text-align: center; }
+.einfach div:has(> .range):focus-within { outline: 3px solid var(--accent); outline-offset: 0.5rem; }

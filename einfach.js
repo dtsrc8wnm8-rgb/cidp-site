@@ -39,5 +39,23 @@
         input.parentNode.insertBefore(b, d[2] < 0 ? input : input.nextSibling);
       });
     });
+
+    // Ziffernblock: 0–9 setzt den Wert, +/− ändert um 1, Enter springt zur nächsten Frage.
+    var ranges = Array.prototype.slice.call(document.querySelectorAll('.range input[type="range"]'));
+    ranges.forEach(function (input, i) {
+      input.addEventListener('keydown', function (ev) {
+        if (/^[0-9]$/.test(ev.key)) input.value = ev.key;
+        else if (ev.key === '+') input.stepUp();
+        else if (ev.key === '-') input.stepDown();
+        else if (ev.key === 'Enter') {
+          var next = ranges[i + 1] || (input.form && input.form.querySelector('[type="submit"]'));
+          if (next) next.focus();
+          ev.preventDefault();
+          return;
+        } else return;
+        ev.preventDefault();
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
   });
 })();
