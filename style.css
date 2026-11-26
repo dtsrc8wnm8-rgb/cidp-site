@@ -581,3 +581,7 @@ html.einfach { font-size: 118.75%; }
 .einfach .tasten-hint { display: block; padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--paper-white); line-height: 2; }
 kbd { display: inline-block; min-width: 1.6em; padding: 0 0.35em; border: 1px solid var(--ink-2); border-bottom-width: 2px; border-radius: 3px; font: 600 0.9em/1.5 var(--font-body); text-align: center; }
 .einfach div:has(> .range):focus-within { outline: 3px solid var(--accent); outline-offset: 0.5rem; }
+
+/* Startseite: Beispiel Sabine */
+@media (min-width: 64rem) { #sabine .wrap > * { grid-column: 4 / 10; } }
+.intro .actions + .hint { margin-top: 1rem; }
