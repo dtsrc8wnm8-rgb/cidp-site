@@ -584,4 +584,13 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 0.35em; border: 1px so
 
 /* Startseite: Beispiel Sabine */
 @media (min-width: 64rem) { #sabine .wrap > * { grid-column: 4 / 10; } }
-.intro .actions + .hint { margin-top: 1rem; }
+.actions + .hint { margin-top: 1rem; }
+
+/* Praxishilfe: Inhaltsliste und eingebettetes PDF */
+.inhalt { margin: 0 0 var(--space-m); padding-left: 1.75rem; max-width: none; }
+.inhalt li { max-width: none; break-inside: avoid; padding: 0.3rem 0; }
+.inhalt li::marker { font-family: var(--font-display); color: var(--accent); font-variant-numeric: lining-nums; }
+.pdf-view { display: block; width: 100%; height: 85vh; min-height: 32rem; border: 1px solid var(--ink); background: var(--paper-white); }
+@media (min-width: 44rem) { .inhalt { columns: 2; column-gap: var(--space-l); } }
+@media (max-width: 43.98rem) { .pdf-block { display: none; } }   /* Handys zeigen eingebettete PDFs nicht zuverlässig, dort bleiben die Knöpfe oben */
+@media print { .pdf-block { display: none; } }
