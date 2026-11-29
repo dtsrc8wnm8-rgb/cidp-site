@@ -435,6 +435,10 @@ a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:.18
 a:hover{color:var(--accent)}
 footer strong{display:block;margin-bottom:.25rem;font:700 .8rem/1.3 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 footer p{max-width:64ch}
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.5rem; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+.foot-links a[aria-current="page"] { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.einfach .foot-links a { min-height: 64px; }
 .app-head{background:none;border-bottom:1px solid var(--rule)}
 .app-head[hidden]{display:none}
 .hrow{padding-top:4px;padding-bottom:0}
@@ -509,6 +513,7 @@ main.wrap{padding:var(--space-m) 0 var(--space-l)}
   <div class="wrap">
     <p><strong>Hinweis</strong> Der Begleiter arbeitet mit Beispieldaten und speichert nichts. Fristen sind ohne Feiertage gerechnet. Er informiert und ersetzt keine ärztliche oder rechtliche Beratung. Rechtsstand: 19.11.2026.</p>
     <p>Ein Studienprojekt im Modul Customer Experience Design, Hochschule Ludwigshafen.</p>
+    <nav class="foot-links" aria-label="Über diese Website"><a href="ueber-uns.html">Über uns</a> <a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></nav>
   </div>
 </footer>
 <div id="glossar" hidden></div>

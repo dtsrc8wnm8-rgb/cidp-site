@@ -594,3 +594,9 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 0.35em; border: 1px so
 @media (min-width: 44rem) { .inhalt { columns: 2; column-gap: var(--space-l); } }
 @media (max-width: 43.98rem) { .pdf-block { display: none; } }   /* Handys zeigen eingebettete PDFs nicht zuverlässig, dort bleiben die Knöpfe oben */
 @media print { .pdf-block { display: none; } }
+
+/* Fußzeile: Über uns, Impressum, Datenschutz */
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.5rem; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+.foot-links a[aria-current="page"] { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.einfach .foot-links a { min-height: 64px; }
