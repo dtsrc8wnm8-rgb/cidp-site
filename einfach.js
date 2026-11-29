@@ -31,7 +31,8 @@
           if (vbtn.getAttribute('aria-pressed') === 'true') { stop(); return; }
           var saetze = (document.querySelector('main') || document.body).innerText.match(/\S.*?(?:[.!?]+(?=\s)|$)/gm) || [];
           saetze.forEach(function (satz, i) {
-            var u = new SpeechSynthesisUtterance(satz);
+            // Abkürzungen Buchstabe für Buchstabe mit Pause sprechen; weitere in der Klammer mit | anhängen.
+            var u = new SpeechSynthesisUtterance(satz.replace(/\b(?:CIDP)\b/gi, function (w) { return w.toUpperCase().split('').join(', '); }));
             u.lang = 'de-DE';
             u.rate = 0.8;
             if (i === saetze.length - 1) u.onend = function () { if (!speechSynthesis.pending) vbtn.setAttribute('aria-pressed', 'false'); };
