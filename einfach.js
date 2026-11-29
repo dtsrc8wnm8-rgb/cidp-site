@@ -20,6 +20,30 @@
         try { localStorage.setItem(KEY, isOn ? '1' : '0'); } catch (e) { /* gilt dann nur bis zum Neuladen */ }
       });
       list.appendChild(li);
+
+      // Vorlesen: sichtbarer Seiteninhalt, langsam und Satz für Satz (lange Stücke bricht Chrome nach ca. 15 s ab).
+      if ('speechSynthesis' in window) {
+        var liV = document.createElement('li');
+        liV.innerHTML = '<button class="einfach-toggle" type="button" aria-pressed="false">Vorlesen</button>';
+        var vbtn = liV.firstChild;
+        var stop = function () { speechSynthesis.cancel(); vbtn.setAttribute('aria-pressed', 'false'); };
+        vbtn.addEventListener('click', function () {
+          if (vbtn.getAttribute('aria-pressed') === 'true') { stop(); return; }
+          var saetze = (document.querySelector('main') || document.body).innerText.match(/\S.*?(?:[.!?]+(?=\s)|$)/gm) || [];
+          saetze.forEach(function (satz, i) {
+            var u = new SpeechSynthesisUtterance(satz);
+            u.lang = 'de-DE';
+            u.rate = 0.8;
+            if (i === saetze.length - 1) u.onend = function () { if (!speechSynthesis.pending) vbtn.setAttribute('aria-pressed', 'false'); };
+            speechSynthesis.speak(u);
+          });
+          if (saetze.length) vbtn.setAttribute('aria-pressed', 'true');
+        });
+        // Im Begleiter wechselt ein Klick die Ansicht, der alte Text würde sonst weiterlaufen.
+        document.addEventListener('click', function (ev) { if (ev.target.closest('#app a, #app button')) stop(); });
+        window.addEventListener('pagehide', function () { speechSynthesis.cancel(); });
+        list.appendChild(liV);
+      }
     }
 
     // −/+ neben jedem Schieberegler; per CSS nur in der einfachen Bedienung sichtbar.
