@@ -26,7 +26,15 @@
         var liV = document.createElement('li');
         liV.innerHTML = '<button class="einfach-toggle" type="button" aria-pressed="false">Vorlesen</button>';
         var vbtn = liV.firstChild;
-        var stop = function () { speechSynthesis.cancel(); vbtn.setAttribute('aria-pressed', 'false'); };
+        // Hinweis für Handys: Im Lautlos-Modus bleibt die Sprachausgabe stumm (vor allem auf dem iPhone).
+        var hinweis = document.createElement('p');
+        var hinweisTimer;
+        hinweis.setAttribute('role', 'status');
+        hinweis.hidden = true;
+        hinweis.textContent = 'Kein Ton? Dann bitte die Stummschaltung Ihres Handys ausschalten.';
+        hinweis.style.cssText = 'position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:50;max-width:26rem;margin:0 auto;padding:0.9rem 1.1rem;background:var(--ink);color:var(--paper);border-radius:var(--radius);font:600 var(--step--1)/1.35 var(--font-body);text-align:center;';
+        document.body.appendChild(hinweis);
+        var stop = function () { speechSynthesis.cancel(); vbtn.setAttribute('aria-pressed', 'false'); hinweis.hidden = true; clearTimeout(hinweisTimer); };
         vbtn.addEventListener('click', function () {
           if (vbtn.getAttribute('aria-pressed') === 'true') { stop(); return; }
           var saetze = (document.querySelector('main') || document.body).innerText.match(/\S.*?(?:[.!?]+(?=\s)|$)/gm) || [];
@@ -38,7 +46,13 @@
             if (i === saetze.length - 1) u.onend = function () { if (!speechSynthesis.pending) vbtn.setAttribute('aria-pressed', 'false'); };
             speechSynthesis.speak(u);
           });
-          if (saetze.length) vbtn.setAttribute('aria-pressed', 'true');
+          if (!saetze.length) return;
+          vbtn.setAttribute('aria-pressed', 'true');
+          if (window.matchMedia('(pointer: coarse)').matches) { // nur auf Geräten mit Touch-Bedienung
+            hinweis.hidden = false;
+            clearTimeout(hinweisTimer);
+            hinweisTimer = setTimeout(function () { hinweis.hidden = true; }, 8000);
+          }
         });
         // Im Begleiter wechselt ein Klick die Ansicht, der alte Text würde sonst weiterlaufen.
         document.addEventListener('click', function (ev) { if (ev.target.closest('#app a, #app button')) stop(); });
