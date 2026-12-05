@@ -600,3 +600,13 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 0.35em; border: 1px so
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
 .foot-links a[aria-current="page"] { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .einfach .foot-links a { min-height: 64px; }
+
+/* Handy hochkant: vier Menüpunkte in einer Zeile, darunter die beiden Schalter nebeneinander.
+   Schrift hängt an der Bildschirmbreite, damit die Zeile auch auf schmalen Geräten und in der einfachen Bedienung passt. */
+@media (max-width: 43.98rem) {
+  .nav nav { flex-basis: 100%; }
+  .nav ul, .einfach .nav ul { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 0.25rem; }
+  .nav a:not(.brand), .nav .einfach-toggle { font-size: min(3.5vw, var(--step--1)); white-space: nowrap; }
+  .nav li:has(.einfach-toggle) { flex: 1 1 40%; }
+  .nav .einfach-toggle { width: 100%; justify-content: center; }
+}
